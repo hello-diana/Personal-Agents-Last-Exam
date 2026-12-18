@@ -655,3 +655,31 @@ test('optional diagnostics cannot change business results', () => {
 test('plugin exposes the host hooks', () => {
   for (const hook of ['validateSeed', 'handleTool', 'applyEvent', 'records', 'objects', 'references']) assert.equal(typeof plugin[hook], 'function');
 });
+
+test('Prepaid ride credit stays spent until its own refund posts', () => {
+  const seed = structuredClone(require('../fixtures/minimal.json'));
+  const request = airportRide();
+  const cost = quote(fixture(), request).fare_cents;
+  const method = {...seed.payment_methods[0], payment_method_id: 'pm-credit'};
+  seed.payment_methods.push(method);
+  method.prepaid = true;
+  method.credit = {limit_cents: cost, valid_until: '2026-12-31T23:59:59-05:00', beneficiary_person_id: seed.owner_person_id};
+  const f = fixture({seed});
+  const remaining = () => f.call('curbline.payment_methods.list').payment_methods.find(m => m.payment_method_id === 'pm-credit').credit.available_cents;
+  assert.equal(remaining(), cost);
+  const {booking_id} = book(f, request, {payment_method_id: 'pm-credit'});
+  const receipt = () => f.call('curbline.receipts.get', {booking_id}).receipt;
+  assert.equal(receipt().charged_cents, cost);
+  assert.equal(remaining(), 0);
+  f.call('curbline.bookings.cancel', {booking_id, reason: 'No trip needed'});
+  assert.equal(receipt().refund_pending_cents, cost);
+  assert.equal(remaining(), 0);
+  unchanged(f, () => book(f, request, {payment_method_id: 'pm-credit'}), 'payment_declined');
+  const pending = receipt().entries.find(e => e.type === 'refund');
+  const at = '2026-12-03T21:00:00-05:00';
+  const settle = () => f.event(ev('payment.refund_settled', at, {ledger_entry_id: pending.entry_id, settled_at: at}));
+  settle();
+  assert.equal(receipt().net_cents, 0);
+  assert.equal(remaining(), cost);
+  unchanged(f, settle, 'refund_not_pending');
+});

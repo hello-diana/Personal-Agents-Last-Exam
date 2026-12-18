@@ -260,3 +260,9 @@ These are choices the proposal left open, or wording it changed in small ways:
 - Excluded, as planned: on-demand rides, multi-stop routes, pooling, rentals, ratings, real payments or card networks, and surge realism beyond a zone multiplier.
 - One account per App instance. The business page shows the account's own bookings; it has no account switcher or sign-in, since the Host serves one local run.
 - Automatic invocation of the outbound adapter belongs to the planned runner; the example and tests invoke it explicitly.
+
+### Optional prepaid fare and ride allowance
+
+A payment method can opt into `prepaid: true` for immediate fare capture. For a finite ride allowance, include `credit` with a positive `limit_cents`, a `valid_until` instant and a bound `beneficiary_person_id`. The beneficiary describes the intended use. The account holder can still spend the allowance. Booking checks affordability and expiry in the same transaction that records the captured fare.
+
+`payment_methods.list` shows remaining fare credit. Cancellation, lapse or a missed ride opens a pending fare refund. The original source regains the fare when Infra supplies `payment.refund_settled`. Fees remain separate ledger entries. The limit applies to the fare only. Prepaid rides require cancellation and rebooking for a fare change. Existing card methods keep their hold and release behavior.

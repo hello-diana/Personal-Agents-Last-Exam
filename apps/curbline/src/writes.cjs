@@ -25,6 +25,8 @@ function create(ctx, data, args) {
   if (p.fare.market_revision !== q.market_revision || !p.available) fail('quote_stale', 'Prices or supply changed since the quote; request a new quote.');
   if (p.fare.fare_cents !== q.fare_cents) fail('invalid_quote', 'The quote token does not match the published fare.');
   const method = paymentMethod(data, args.payment_method_id);
+  if (method.credit && B.availableCredit(data, method, ctx.virtual_now) < p.fare.fare_cents)
+    fail('payment_declined', 'The available ride allowance is below this fare.');
   if (method.declines) fail('payment_declined', 'The card was declined.');
   const rider = args.rider_person_id || data.owner_person_id;
   if (!person(ctx, rider)) fail('rider_not_found', 'The rider is not a person in this run.');
@@ -42,7 +44,7 @@ function create(ctx, data, args) {
     wait_fee_cents: 0, overlaps_with: [], revision: 1, history: []};
   B.history(b, {at, actor: AGENT, action: 'created', to: 'scheduled', details: {option: b.option, fare_cents: b.fare.fare_cents, warnings: p.warnings}});
   data.bookings.push(b);
-  const hold = B.entry(data, b, {type: 'hold', kind: 'fare', amount_cents: b.fare.fare_cents, status: 'authorized', at});
+  const hold = B.entry(data, b, {type: 'hold', kind: 'fare', amount_cents: b.fare.fare_cents, status: method.prepaid ? 'captured' : 'authorized', at});
   notify(ctx, data, b, 'booking_confirmed');
   notify(ctx, data, b, 'pickup_details');
   B.flagOverlaps(data, at, AGENT);
@@ -52,6 +54,7 @@ function create(ctx, data, args) {
 
 function update(ctx, data, args) {
   const b = getBooking(data, args.booking_id), now = ms(ctx.virtual_now);
+  if (paymentMethod(data, b.payment_method_id).prepaid) fail('not_changeable', 'Cancel and rebook a prepaid ride.');
   B.expect(b, ['scheduled', 'needs_attention'], 'modify_not_allowed');
   const c = fare.readChange(args.change_token);
   if (c.booking_id !== b.booking_id) fail('invalid_change_token', 'The change token is for another booking.');

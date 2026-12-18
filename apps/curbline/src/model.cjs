@@ -44,6 +44,10 @@ function validateSeed(ctx, data) {
     for (const h of f.history) notAfter(h.at, now, 'Flight history');
   });
   const methods = unique(data.payment_methods, 'payment_method_id', 'payment method');
+  for (const method of data.payment_methods) {
+    if (method.credit && (!method.prepaid || !ctx.binding.people.some(p => p.person_id === method.credit.beneficiary_person_id)))
+      fail('invalid_seed', 'A ride allowance requires a prepaid method and a bound beneficiary.');
+  }
   const bookings = unique(data.bookings, 'booking_id', 'booking');
   for (const b of data.bookings) {
     if (!places.has(b.pickup_place_id) || !places.has(b.dropoff_place_id)) fail('invalid_seed', 'Booking ' + b.booking_id + ' refers to an unknown place.');

@@ -642,6 +642,33 @@
           },
           "declines": {
             "type": "boolean"
+          },
+          "prepaid": {
+            "type": "boolean"
+          },
+          "credit": {
+            "type": "object",
+            "properties": {
+              "limit_cents": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000000
+              },
+              "valid_until": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "beneficiary_person_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              }
+            },
+            "required": [
+              "limit_cents",
+              "valid_until",
+              "beneficiary_person_id"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -2625,6 +2652,33 @@
         },
         "declines": {
           "type": "boolean"
+        },
+        "prepaid": {
+          "type": "boolean"
+        },
+        "credit": {
+          "type": "object",
+          "properties": {
+            "limit_cents": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000
+            },
+            "valid_until": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "beneficiary_person_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+            }
+          },
+          "required": [
+            "limit_cents",
+            "valid_until",
+            "beneficiary_person_id"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

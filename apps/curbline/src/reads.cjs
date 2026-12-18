@@ -116,7 +116,11 @@ function read(ctx, raw, name, args) {
     }
     case 'curbline.places.get': return {place: copy(getPlace(data, args.place_id))};
     case 'curbline.rides.quote': return quote(ctx, data, args);
-    case 'curbline.payment_methods.list': return {payment_methods: data.payment_methods.map(masked)};
+    case 'curbline.payment_methods.list': return {payment_methods: data.payment_methods.map(m => ({
+      ...masked(m),
+      ...(m.prepaid ? {prepaid: true} : {}),
+      ...(m.credit ? {credit: {...m.credit, available_cents: B.availableCredit(data, m, ctx.virtual_now)}} : {})
+    }))};
     case 'curbline.bookings.list': {
       const from = args.from ? ms(args.from) : -Infinity, to = args.to ? ms(args.to) : Infinity;
       const list = data.bookings.filter(b => (!args.status || b.status === args.status) && ms(b.pickup_at) >= from && ms(b.pickup_at) <= to);

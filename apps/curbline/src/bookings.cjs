@@ -27,7 +27,27 @@ function entry(data, b, {type, kind, amount_cents, status, at, case_id = null}) 
   return e;
 }
 const holdOf = (data, b) => data.ledger.find(e => e.booking_id === b.booking_id && e.type === 'hold' && e.status === 'authorized') || null;
+// Prepaid methods capture the fare when the booking is committed. An
+// allowance is restored by a posted reversal, never by the cancellation itself.
+function availableCredit(data, method, now) {
+  if (ms(now) >= ms(method.credit.valid_until)) return 0;
+  const applied = data.ledger.filter(e => e.payment_method_id === method.payment_method_id);
+  const spent = applied.reduce((n, e) => {
+    if (e.type === 'hold' && e.status === 'captured') return n + e.amount_cents;
+    if (e.type === 'refund' && e.status === 'refunded' && e.kind === 'fare') return n - e.amount_cents;
+    return n;
+  }, 0);
+  return method.credit.limit_cents - spent;
+}
+
 function releaseHold(data, b, at) {
+  const method = data.payment_methods.find(m => m.payment_method_id === b.payment_method_id);
+  if (method.prepaid) {
+    const fare = data.ledger.find(e => e.booking_id === b.booking_id && e.type === 'hold' && e.status === 'captured');
+    const existing = data.ledger.find(e => e.booking_id === b.booking_id && e.type === 'refund' && e.kind === 'fare');
+    if (!fare || existing) return null;
+    return entry(data, b, {type: 'refund', kind: 'fare', amount_cents: fare.amount_cents, status: 'refund_pending', at});
+  }
   const h = holdOf(data, b);
   if (h) { h.status = 'released'; h.updated_at = at; }
   return h;
@@ -117,5 +137,5 @@ function expect(b, statuses, code = 'invalid_transition') {
 
 const trackedFlight = (data, b) => (b.flight && b.flight_tracking ? getFlight(data, b.flight) : null);
 
-module.exports = {isActive, isFinal, history, transition, entry, holdOf, releaseHold, charge, freeWaitEnd, waitFee, freeUntil,
+module.exports = {availableCredit, isActive, isFinal, history, transition, entry, holdOf, releaseHold, charge, freeWaitEnd, waitFee, freeUntil,
   cancelFee, lapseAt, settle, flagOverlaps, expect, trackedFlight, tz};

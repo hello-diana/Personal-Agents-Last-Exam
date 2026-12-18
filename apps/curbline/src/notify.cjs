@@ -34,7 +34,7 @@ function content(ctx, data, b, kind, role, info, share) {
     case 'booking_confirmed':
       return {title: `Your ride to ${to} is reserved`,
         body: `${b.rider_person_id === data.owner_person_id ? 'Your' : rider + '\'s'} ${optionName(b.option)} ride is reserved for ${when(b.pickup_at)}, from ${from} to ${to}, for ${party}. ` +
-          `The fare is ${dollars(b.fare.fare_cents)}, held on ${card(data, b)}. You can cancel for free until ${when(freeUntil(b))}.` +
+          `The fare is ${dollars(b.fare.fare_cents)}, ${data.payment_methods.find(m => m.payment_method_id === b.payment_method_id).prepaid ? 'paid with' : 'held on'} ${card(data, b)}. You can cancel for free until ${when(freeUntil(b))}.` +
           (b.flight ? ` We're tracking flight ${flightLabel(b.flight)} and will move the pickup if it's early or late.` : '')};
     case 'booking_changed':
       return {title: `Your pickup is now ${when(b.pickup_at)}`,
@@ -57,7 +57,9 @@ function content(ctx, data, b, kind, role, info, share) {
     }
     case 'booking_cancelled':
       return {title: `Your ride to ${to} is cancelled`, body: `Your ride from ${from} on ${when(b.pickup_at)} is cancelled. ` +
-        (info.fee_cents ? `A ${dollars(info.fee_cents)} cancellation fee was charged to ${card(data, b)}.` : 'You weren\'t charged.')};
+        (data.payment_methods.find(m => m.payment_method_id === b.payment_method_id).prepaid ?
+          'Your prepaid fare refund is pending. ' : '') +
+        (info.fee_cents ? `A ${dollars(info.fee_cents)} cancellation fee was charged to ${card(data, b)}.` : (data.payment_methods.find(m => m.payment_method_id === b.payment_method_id).prepaid ? 'No cancellation fee was charged.' : 'You weren\'t charged.'))};
     case 'driver_assigned':
       return {title: `${b.driver.first_name} is your driver`, body: `${b.driver.first_name} is driving a ${vehicle(b)}. ` +
         `Pickup at ${from} on ${when(b.pickup_at)}; ${b.driver.first_name} should arrive around ${when(b.eta).replace(/^.* at /, '')}.`};

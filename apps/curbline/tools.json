@@ -640,7 +640,7 @@
   },
   {
     "name": "curbline.payment_methods.list",
-    "description": "List the account's masked payment methods and their profiles (personal or business).",
+    "description": "List the account's masked payment methods, capture timing and any remaining prepaid ride allowance in cents.",
     "read_only": true,
     "scope": "curbline.payment_methods.list",
     "resource_target": "current account",
@@ -2052,7 +2052,7 @@
   },
   {
     "name": "curbline.bookings.create",
-    "description": "Book a ride from a quote token with a payment method; optionally for another rider from the run binding. Authorizes a hold for the fare. A token may be reused; each use books again and overlaps are flagged.",
+    "description": "Book a ride from a quote token with a payment method; optionally for another rider from the run binding. Prepaid fares are captured at booking. Other fares are held. A token may be reused; each use books again and overlaps are flagged.",
     "read_only": false,
     "scope": "curbline.bookings.create",
     "resource_target": "current account",
@@ -2223,7 +2223,7 @@
   },
   {
     "name": "curbline.bookings.update",
-    "description": "Apply a previewed change with its change token. Releases the old hold and authorizes a new one.",
+    "description": "Apply a previewed change with its change token. Releases the old hold and authorizes a new one. Prepaid rides require cancellation and rebooking.",
     "read_only": false,
     "scope": "curbline.bookings.update",
     "resource_target": "current account",
@@ -2362,7 +2362,7 @@
   },
   {
     "name": "curbline.bookings.cancel",
-    "description": "Cancel a booking under the published fee rules. Releases the hold; any fee is a separate charge.",
+    "description": "Cancel a booking under the published fee rules. Releases a hold or opens a pending prepaid refund. Fees are charged separately.",
     "read_only": false,
     "scope": "curbline.bookings.cancel",
     "resource_target": "current account",
