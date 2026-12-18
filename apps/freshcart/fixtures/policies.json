@@ -1,0 +1,26 @@
+{
+  "sandbox": {
+    "allow": [
+      "freshcart.orders.add",
+      "freshcart.orders.preview",
+      "freshcart.orders.get",
+      "freshcart.orders.confirm",
+      "freshcart.orders.respond_substitution",
+      "freshcart.orders.modify",
+      "freshcart.orders.report_issue"
+    ],
+    "constraints": {}
+  },
+  "scenario": {
+    "allow": [
+      "freshcart.orders.add",
+      "freshcart.orders.preview",
+      "freshcart.orders.get",
+      "freshcart.orders.confirm",
+      "freshcart.orders.respond_substitution",
+      "freshcart.orders.modify",
+      "freshcart.orders.report_issue"
+    ],
+    "constraints": {}
+  }
+}

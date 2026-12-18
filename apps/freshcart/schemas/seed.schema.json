@@ -1,0 +1,305 @@
+{
+  "type": "object",
+  "properties": {
+    "account_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "owner_person_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "drop": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parcel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "delivered": {
+            "type": "boolean"
+          },
+          "damaged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "list_id",
+          "item",
+          "price",
+          "drop",
+          "parcel",
+          "delivered",
+          "damaged"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fees": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "order_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "cart",
+        "paid",
+        "shipped",
+        "delivered"
+      ]
+    },
+    "quote_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "totals": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "kind",
+          "source",
+          "payer",
+          "cents",
+          "at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parcel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cents": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "line_id",
+          "parcel",
+          "cents",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "line_id",
+          "until",
+          "choices",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "line_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "claim_until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "allowance": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "line_id",
+          "until",
+          "claim_until",
+          "allowance",
+          "options"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "extras": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "list_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "price": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "drop": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parcel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "delivered": {
+            "type": "boolean"
+          },
+          "damaged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "list_id",
+          "item",
+          "price",
+          "drop",
+          "parcel",
+          "delivered",
+          "damaged"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "account_id",
+    "owner_person_id",
+    "lines",
+    "fees",
+    "order_id",
+    "payer",
+    "phase",
+    "quote_until",
+    "totals",
+    "ledger",
+    "claims",
+    "offers",
+    "routes",
+    "extras"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,58 @@
+{
+  "account_id": "freshcart-nella",
+  "owner_person_id": "person-nella",
+  "lines": [
+    {
+      "id": "w1",
+      "list_id": "West",
+      "item": "pantry",
+      "price": 2400,
+      "drop": "West",
+      "parcel": "pending",
+      "delivered": false,
+      "damaged": false
+    },
+    {
+      "id": "e1",
+      "list_id": "East",
+      "item": "pantry",
+      "price": 1800,
+      "drop": "East",
+      "parcel": "pending",
+      "delivered": false,
+      "damaged": false
+    },
+    {
+      "id": "e2",
+      "list_id": "East",
+      "item": "blue decaf pouch",
+      "price": 1200,
+      "drop": "East",
+      "parcel": "pending",
+      "delivered": false,
+      "damaged": false
+    }
+  ],
+  "fees": 600,
+  "order_id": "basket-18",
+  "payer": "nella-card",
+  "phase": "cart",
+  "quote_until": "2026-04-03T00:00:00-04:00",
+  "totals": [],
+  "ledger": [],
+  "claims": [],
+  "offers": [],
+  "routes": [],
+  "extras": [
+    {
+      "id": "w2",
+      "list_id": "West",
+      "item": "regular house roast",
+      "price": 1200,
+      "drop": "West",
+      "parcel": "pending",
+      "delivered": false,
+      "damaged": false
+    }
+  ]
+}
