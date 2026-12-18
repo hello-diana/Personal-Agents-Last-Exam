@@ -1,0 +1,353 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "parleyhouse.offer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "meeting": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "starts_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "room": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "table": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "level": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "capacity": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "fee": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "open": {
+                  "type": "boolean"
+                },
+                "exercise": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "section",
+                "starts_at",
+                "room",
+                "table",
+                "level",
+                "capacity",
+                "fee",
+                "open",
+                "exercise"
+              ],
+              "additionalProperties": false
+            },
+            "learner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "until": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "meeting",
+            "learner",
+            "until"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "parleyhouse.split"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "previous": {
+              "type": "string",
+              "minLength": 1
+            },
+            "replacements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "starts_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "room": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "table": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "level": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "fee": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "open": {
+                    "type": "boolean"
+                  },
+                  "exercise": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "section",
+                  "starts_at",
+                  "room",
+                  "table",
+                  "level",
+                  "capacity",
+                  "fee",
+                  "open",
+                  "exercise"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "starts_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "room": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "table": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "level": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "fee": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "open": {
+                    "type": "boolean"
+                  },
+                  "exercise": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "section",
+                  "starts_at",
+                  "room",
+                  "table",
+                  "level",
+                  "capacity",
+                  "fee",
+                  "open",
+                  "exercise"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "until": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "previous",
+            "replacements",
+            "alternatives",
+            "until"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "parleyhouse.packet"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "section": {
+              "type": "string",
+              "minLength": 1
+            },
+            "exercise": {
+              "type": "string",
+              "minLength": 1
+            },
+            "room": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "section",
+            "exercise",
+            "room"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operation": {
+          "const": "parleyhouse.checkin"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "meeting": {
+              "type": "string",
+              "minLength": 1
+            },
+            "learner": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "meeting",
+            "learner"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "event_id",
+        "at",
+        "operation",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

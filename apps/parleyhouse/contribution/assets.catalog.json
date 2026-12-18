@@ -1,0 +1,8 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "parleyhouse-assets",
+  "app_id": "parleyhouse",
+  "dataset_ref": "dataset.json",
+  "assets": [],
+  "extensions": []
+}

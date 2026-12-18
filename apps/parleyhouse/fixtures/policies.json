@@ -1,0 +1,22 @@
+{
+  "sandbox": {
+    "allow": [
+      "parleyhouse.registration.get",
+      "parleyhouse.registration.hold",
+      "parleyhouse.offers.respond",
+      "parleyhouse.registration.confirm_card",
+      "parleyhouse.registration.confirm"
+    ],
+    "constraints": {}
+  },
+  "scenario": {
+    "allow": [
+      "parleyhouse.registration.get",
+      "parleyhouse.registration.hold",
+      "parleyhouse.offers.respond",
+      "parleyhouse.registration.confirm_card",
+      "parleyhouse.registration.confirm"
+    ],
+    "constraints": {}
+  }
+}

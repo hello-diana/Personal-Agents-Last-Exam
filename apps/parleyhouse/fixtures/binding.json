@@ -1,0 +1,20 @@
+{
+  "people": [
+    {
+      "person_id": "person-rafi",
+      "name": "Rafi"
+    },
+    {
+      "person_id": "person-june",
+      "name": "June"
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "parleyhouse-rafi",
+      "owner_person_id": "person-rafi",
+      "app_id": "parleyhouse"
+    }
+  ],
+  "objects": {}
+}

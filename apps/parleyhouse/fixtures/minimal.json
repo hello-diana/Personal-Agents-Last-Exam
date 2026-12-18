@@ -1,0 +1,42 @@
+{
+  "account_id": "parleyhouse-rafi",
+  "owner_person_id": "person-rafi",
+  "learners": [
+    {
+      "id": "Rafi",
+      "balance": 6000,
+      "level": "B",
+      "authorized": true
+    },
+    {
+      "id": "June",
+      "balance": 6000,
+      "level": "B",
+      "authorized": true
+    }
+  ],
+  "meetings": [
+    {
+      "id": "cedar-2",
+      "section": "Cedar",
+      "starts_at": "2026-04-16T17:00:00-04:00",
+      "room": 2,
+      "table": 2,
+      "level": "B",
+      "capacity": 2,
+      "fee": 6000,
+      "open": true,
+      "exercise": "pending"
+    }
+  ],
+  "seats": [],
+  "moves": [],
+  "queue": [
+    "Rafi",
+    "June"
+  ],
+  "offers": [],
+  "charges": [],
+  "attendance": [],
+  "until": "2026-04-03T00:00:00-04:00"
+}
