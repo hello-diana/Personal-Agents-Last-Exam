@@ -26,7 +26,8 @@
       "capacity": 2,
       "fee": 6000,
       "open": true,
-      "exercise": "pending"
+      "exercise": "pending",
+      "provisional": true
     }
   ],
   "seats": [],

@@ -40,7 +40,7 @@ function split(f,capacity=2) {
   const base=seed.meetings[0]
   f.apply(13,'split',{previous:base.id,until:at(14),
     replacements:[1,2].map(room=>({...base,id:'split-'+room,room,capacity:1})),
-    alternatives:[{...base,id:'pair',capacity}]})
+    alternatives:[{...base,id:'pair',provisional:false,capacity}]})
 }
 
 test('insufficient capacity leaves both holds and balances intact',()=>{
@@ -74,4 +74,11 @@ test('a solo acceptance only changes the invited learner',()=>{
   f.call(10,'offers.respond',{learner:learners[0],meeting:'solo',decision:'accept'})
   assert.equal(f.data.seats.find(s=>s.learner===learners[1]).meeting,seed.meetings[0].id)
   assert.equal(f.data.charges.length,0)
+})
+
+test('holding a provisional section cannot spend tuition',()=>{
+  const f=hold()
+  const before=structuredClone(f.data)
+  assert.throws(()=>f.call(2,'registration.confirm',{learners,meeting:'cedar-2'}),{code:'provisional_only'})
+  assert.deepEqual(f.data,before)
 })

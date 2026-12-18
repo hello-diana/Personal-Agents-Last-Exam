@@ -58,6 +58,9 @@
                 "exercise": {
                   "type": "string",
                   "minLength": 1
+                },
+                "provisional": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -163,6 +166,9 @@
                   "exercise": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "provisional": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -223,6 +229,9 @@
                   "exercise": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "provisional": {
+                    "type": "boolean"
                   }
                 },
                 "required": [

@@ -46,6 +46,7 @@ function expire(d,now) {
 
 function place(d,ids,meeting,now,state,fromOffer=false,card=false) {
   const m=lookup(d.meetings,meeting)
+  requireState(state!=='active' || !m.provisional,'provisional_only','Only a hold is available before the section is finalized.')
   const current=id=>d.seats.find(s=>s.learner===id)
   requireState(m.open && Date.parse(now)<Date.parse(m.starts_at) && (fromOffer || Date.parse(now)<Date.parse(d.until)),
     'invalid_state','The enrollment window is closed.')
