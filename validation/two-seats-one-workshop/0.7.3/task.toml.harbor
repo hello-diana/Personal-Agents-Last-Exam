@@ -1,0 +1,26 @@
+schema_version = "1.4"
+
+[task]
+name = "pale/two-seats-one-workshop"
+description = "Handle the last language seat when a study pair gets different offers"
+
+[metadata.pale]
+format = "lifepack-1.0"
+timezone = "America/New_York"
+primary_domain = "Learning & research"
+secondary_domains = []
+provenance = "Fictional history and scheduled notices. See proposal #567 for data provenance."
+proposal_url = "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/567"
+apps = ["notes", "messages", "calendar", "mail", "parleyhouse"]
+
+[verifier]
+env = { PALE_TASK = "/task", PALE_RUN_DIR = "/logs/agent/pale" }
+
+[solution]
+env = { PALE_TASK = "/task", PALE_OUT = "/logs/agent/pale" }
+
+[agent]
+timeout_sec = 2400.0
+
+[environment]
+network_mode = "public"

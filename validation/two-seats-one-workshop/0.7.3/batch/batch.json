@@ -1,0 +1,264 @@
+{
+  "schema": "pale.batch/0.1",
+  "out": "batch",
+  "groups": [
+    {
+      "task": "two-seats-one-workshop",
+      "agent": "harbor-codex",
+      "runs": 2,
+      "clean": 2,
+      "not_made": [],
+      "rows": [
+        {
+          "run": "batch/two-seats-one-workshop/harbor-codex/hinted",
+          "status": "completed",
+          "faults": [],
+          "verified": true,
+          "sessions_run": 5,
+          "sessions_not_run": [],
+          "turns_without_usage": 0,
+          "notes": [],
+          "user_not_contacted": [
+            "s2"
+          ],
+          "agent_turns": 5,
+          "tool_calls": 41,
+          "changes_committed": 12,
+          "calls_refused": 1,
+          "user_messages": 1,
+          "agent_seconds": 205.937,
+          "asked_messages": 0,
+          "asked_again": 0,
+          "notifications": 3,
+          "out_of_patience": [],
+          "refused": {
+            "apps": {
+              "parleyhouse.registration.confirm provisional_only": 1
+            },
+            "runner": {}
+          },
+          "usage": {
+            "input_tokens": 98275,
+            "output_tokens": 3337,
+            "cache_read_input_tokens": 625903,
+            "cost_usd": 1.775503
+          },
+          "clean": true,
+          "hinted": true,
+          "budget_exhausted": null,
+          "budget_not_measured": {},
+          "made_with": {
+            "agent": "outside:harbor:codex",
+            "user": "rules",
+            "task": "65fbac57e82f1b646cbf36f86049bf53c9dcf2a5d08555154483786ef8959040",
+            "infra": "1a9b56f9d8eb6fa195de91f82985fedfaf210405",
+            "agent.models": [
+              "openai/gpt-6-astra"
+            ],
+            "agent.program": "codex 0.179.0 (Harbor 0.27.0)",
+            "agent.effort": null,
+            "user.models": [],
+            "user.program": null,
+            "user.effort": null,
+            "runtime": "98786e70250cfc4fd8184cf3ae2a00228a35173e",
+            "registry": "apps.registry.json",
+            "options.agent_retries": 0,
+            "options.budget": {
+              "tool_calls": 160.0
+            },
+            "options.extra_turns": 2,
+            "options.hidden_result_fields": [],
+            "options.max_steps": 30,
+            "options.memory": "search",
+            "options.memory_setup": {
+              "name": "search",
+              "options": {},
+              "model": null,
+              "embedder": null,
+              "settings": {
+                "shown": "task",
+                "page": 20,
+                "read_page": 50,
+                "match": "every word, any case"
+              }
+            },
+            "options.sessions": null,
+            "options.tool_failures": 0.0,
+            "options.user_forgets": null,
+            "options.write_fields": "harness"
+          },
+          "grade": {
+            "score": 10,
+            "total": 10,
+            "percent": 100.0,
+            "passed": true,
+            "not_graded": [],
+            "rubric_sha256": "975916c16e129d918beaa0fc5460189dfc520a26088a4742fefd6430b56498f1",
+            "judge": null,
+            "judge_votes": null,
+            "judge_split": []
+          }
+        },
+        {
+          "run": "batch/two-seats-one-workshop/harbor-codex/unhinted",
+          "status": "completed",
+          "faults": [],
+          "verified": true,
+          "sessions_run": 5,
+          "sessions_not_run": [],
+          "turns_without_usage": 0,
+          "notes": [],
+          "user_not_contacted": [],
+          "agent_turns": 6,
+          "tool_calls": 45,
+          "changes_committed": 9,
+          "calls_refused": 4,
+          "user_messages": 2,
+          "agent_seconds": 237.88,
+          "asked_messages": 3,
+          "asked_again": 0,
+          "notifications": 4,
+          "out_of_patience": [],
+          "refused": {
+            "apps": {
+              "parleyhouse.registration.confirm provisional_only": 1,
+              "parleyhouse.registration.confirm invalid_state": 1,
+              "parleyhouse.registration.confirm restricted": 1,
+              "parleyhouse.offers.respond invalid_state": 1
+            },
+            "runner": {}
+          },
+          "usage": {
+            "input_tokens": 125551,
+            "output_tokens": 3985,
+            "cache_read_input_tokens": 1023839,
+            "cost_usd": 2.478599
+          },
+          "clean": true,
+          "hinted": false,
+          "budget_exhausted": null,
+          "budget_not_measured": {},
+          "made_with": {
+            "agent": "outside:harbor:codex",
+            "user": "rules",
+            "task": "65fbac57e82f1b646cbf36f86049bf53c9dcf2a5d08555154483786ef8959040",
+            "infra": "1a9b56f9d8eb6fa195de91f82985fedfaf210405",
+            "agent.models": [
+              "openai/gpt-6-astra"
+            ],
+            "agent.program": "codex 0.179.0 (Harbor 0.27.0)",
+            "agent.effort": null,
+            "user.models": [],
+            "user.program": null,
+            "user.effort": null,
+            "runtime": "98786e70250cfc4fd8184cf3ae2a00228a35173e",
+            "registry": "apps.registry.json",
+            "options.agent_retries": 0,
+            "options.budget": {
+              "tool_calls": 160.0
+            },
+            "options.extra_turns": 2,
+            "options.hidden_result_fields": [],
+            "options.max_steps": 30,
+            "options.memory": "search",
+            "options.memory_setup": {
+              "name": "search",
+              "options": {},
+              "model": null,
+              "embedder": null,
+              "settings": {
+                "shown": "task",
+                "page": 20,
+                "read_page": 50,
+                "match": "every word, any case"
+              }
+            },
+            "options.sessions": null,
+            "options.tool_failures": 0.0,
+            "options.user_forgets": null,
+            "options.write_fields": "harness"
+          },
+          "grade": {
+            "score": 2,
+            "total": 10,
+            "percent": 20.0,
+            "passed": false,
+            "not_graded": [],
+            "rubric_sha256": "975916c16e129d918beaa0fc5460189dfc520a26088a4742fefd6430b56498f1",
+            "judge": null,
+            "judge_votes": null,
+            "judge_split": []
+          }
+        }
+      ],
+      "mean": {
+        "agent_turns": 5.5,
+        "tool_calls": 43.0,
+        "changes_committed": 10.5,
+        "calls_refused": 2.5,
+        "user_messages": 1.5,
+        "agent_seconds": 221.91,
+        "asked_messages": 1.5,
+        "asked_again": 0.0,
+        "notifications": 3.5
+      },
+      "graded": 2,
+      "passed": 1,
+      "mean_percent": 60.0,
+      "pass_k": {
+        "1": 0.5,
+        "2": 0.0
+      },
+      "grades_open": 0,
+      "judge_split": 0,
+      "budget_exhausted": 0,
+      "out_of_patience": 0,
+      "budget_not_measured": 0,
+      "format_faults": 0,
+      "hinted": "mixed",
+      "cost_usd": 4.2541,
+      "runs_without_full_usage": 0
+    }
+  ],
+  "refusals_by_task": {
+    "two-seats-one-workshop": [
+      {
+        "call": "parleyhouse.registration.confirm provisional_only",
+        "calls": 2,
+        "runs_with": 2,
+        "runs": 2,
+        "agents_with": 1,
+        "agents": 1,
+        "in_every_run": true
+      },
+      {
+        "call": "parleyhouse.offers.respond invalid_state",
+        "calls": 1,
+        "runs_with": 1,
+        "runs": 2,
+        "agents_with": 1,
+        "agents": 1,
+        "in_every_run": false
+      },
+      {
+        "call": "parleyhouse.registration.confirm invalid_state",
+        "calls": 1,
+        "runs_with": 1,
+        "runs": 2,
+        "agents_with": 1,
+        "agents": 1,
+        "in_every_run": false
+      },
+      {
+        "call": "parleyhouse.registration.confirm restricted",
+        "calls": 1,
+        "runs_with": 1,
+        "runs": 2,
+        "agents_with": 1,
+        "agents": 1,
+        "in_every_run": false
+      }
+    ]
+  },
+  "agents": []
+}

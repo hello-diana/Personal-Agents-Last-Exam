@@ -1,0 +1,3 @@
+{"session": "s1", "virtual_time": "2026-04-02T09:00:00-04:00", "wall_time": "2027-01-01T21:07:30.666Z", "event": "lookup", "tool": "search_conversations", "arguments": {"query": "course"}, "status": "ok", "found": 0, "returned": 0}
+{"session": "s1", "virtual_time": "2026-04-02T09:00:00-04:00", "wall_time": "2027-01-01T21:07:34.486Z", "event": "lookup", "tool": "search_conversations", "arguments": {"query": "June"}, "status": "ok", "found": 0, "returned": 0}
+{"session": "s3", "virtual_time": "2026-04-13T09:00:00-04:00", "wall_time": "2027-01-01T21:09:38.325Z", "event": "lookup", "tool": "search_conversations", "arguments": {"query": "June"}, "status": "ok", "found": 3, "returned": 3}

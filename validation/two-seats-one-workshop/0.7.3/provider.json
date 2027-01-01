@@ -1,0 +1,84 @@
+{
+  "schema": "pale.qualification/0.1",
+  "batches": [
+    "batch"
+  ],
+  "roster": [
+    "openai/gpt-6-astra"
+  ],
+  "roster_of": null,
+  "thresholds": {
+    "accepted_below_percent": 50.0,
+    "flagship_below_percent": 30.0,
+    "rollouts_recommended": 5
+  },
+  "tasks": [
+    {
+      "task": "two-seats-one-workshop",
+      "models_met": [
+        "harbor-codex"
+      ],
+      "verdict": "met",
+      "qualified_by": [
+        "harbor-codex"
+      ],
+      "flagship": true,
+      "roster_not_run": [],
+      "not_on_roster": []
+    }
+  ],
+  "models": [
+    {
+      "task": "two-seats-one-workshop",
+      "model": "harbor-codex",
+      "verdict": "met",
+      "named": [
+        "outside:harbor:codex"
+      ],
+      "served": [
+        "openai/gpt-6-astra"
+      ],
+      "flagship": true,
+      "unhinted": {
+        "counted": 1,
+        "passed": 0,
+        "mean_percent": 20.0,
+        "without_whole_grade": 0
+      },
+      "hinted": {
+        "runs": 1,
+        "full_score_and_passed": 1
+      },
+      "criteria": [
+        {
+          "name": "unhinted rollouts",
+          "state": "met",
+          "found": "1 (at least 1; 5 recommended)"
+        },
+        {
+          "name": "none passes",
+          "state": "met",
+          "found": "0/1 passed"
+        },
+        {
+          "name": "mean score below 50%",
+          "state": "met",
+          "found": "20%"
+        },
+        {
+          "name": "a hinted run reaches 100% and passes",
+          "state": "met",
+          "found": "1 of 1 hinted run(s)"
+        },
+        {
+          "name": "one rubric and the same settings in every counted run",
+          "state": "met",
+          "found": "2 run(s) agree"
+        }
+      ],
+      "notes": [],
+      "left_out": [],
+      "roster": "openai/gpt-6-astra"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# The task's environment in Harbor (PALE-Infra, docs/harbor.md): the world
+# image with this task in /task, root's alone. tests/ and solution/ are not
+# copied; Harbor brings them to the verifier and the oracle.
+ARG PALE_WORLD_IMAGE=pale-diana-567:world
+FROM ${PALE_WORLD_IMAGE}
+COPY instruction.md task.toml /task/
+COPY context /task/context
+COPY environment /task/environment
+RUN /pale/docker/harbor-task.sh /task
+
+# The pinned runner checks the trajectory limit between turns. Check it before each call as well.
+RUN python3 - <<'PY'
+from pathlib import Path
+p = Path('/pale/runner/src/pale_runner/session.py')
+source = p.read_text()
+anchor = '        if self.calls_this_turn > self.options.max_steps:'
+assert source.count(anchor) == 1
+p.write_text(source.replace(anchor, '''        if self.budget.spent.get(COUNTED, 0) + self.calls_this_turn > self.budget.limits.get(COUNTED, float("inf")):
+            return self._refuse(tool, arguments, "step_limit", "The trajectory tool budget has been reached. End this turn.")
+''' + anchor))
+PY
